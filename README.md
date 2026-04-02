@@ -2,6 +2,20 @@
 
 An Ethereum-based decentralized lending prototype for tokenized real-world assets (RWA).
 
+## Repository About
+
+Suggested GitHub repository description:
+
+`Ethereum-based RWA lending DApp with collateralized borrowing, APR accrual, lender yield distribution, and liquidation logic.`
+
+Suggested topics:
+
+`ethereum`, `solidity`, `hardhat`, `react`, `ethers`, `defi`, `rwa`, `lending-dapp`, `web3`
+
+## Preview
+
+![RWA Lending Dashboard](./docs/rwa-lending-dashboard.png)
+
 This project demonstrates a simplified on-chain credit market where:
 
 - liquidity providers deposit `mUSDC` into a lending pool
@@ -34,15 +48,13 @@ Compared with traditional lending systems, this DApp uses smart contracts to aut
 
 ## Smart Contracts
 
-The main contracts are located in [contracts](/D:/rwa-lending-dapp/contracts):
-
-- [MockUSDC.sol](/D:/rwa-lending-dapp/contracts/MockUSDC.sol)
+- `MockUSDC.sol`
   Test stablecoin used as the lending and borrowing asset
 
-- [RWAToken.sol](/D:/rwa-lending-dapp/contracts/RWAToken.sol)
+- `RWAToken.sol`
   Tokenized real-world asset used as collateral
 
-- [LendingPool.sol](/D:/rwa-lending-dapp/contracts/LendingPool.sol)
+- `LendingPool.sol`
   Core lending logic including deposit, borrow, repay, claim yield, price setting, and liquidation
 
 ## Core Features
@@ -59,12 +71,13 @@ The main contracts are located in [contracts](/D:/rwa-lending-dapp/contracts):
 
 ```text
 rwa-lending-dapp/
-├── contracts/        Solidity smart contracts
-├── scripts/          Deployment scripts
-├── test/             Hardhat test files
-├── frontend/         React frontend application
-├── hardhat.config.ts Hardhat configuration
-└── README.md
+|- contracts/        Solidity smart contracts
+|- scripts/          Deployment scripts
+|- test/             Hardhat test files
+|- frontend/         React frontend application
+|- docs/             Project screenshots
+|- hardhat.config.ts Hardhat configuration
+`- README.md
 ```
 
 ## How to Run Locally
@@ -111,13 +124,13 @@ This deployment script:
 
 After deployment, copy the deployed addresses into:
 
-- [frontend/src/config.ts](/D:/rwa-lending-dapp/frontend/src/config.ts)
+- `frontend/src/config.ts`
 
 Make sure the frontend ABI files match the latest compiled contracts:
 
-- [frontend/src/abis/LendingPool.json](/D:/rwa-lending-dapp/frontend/src/abis/LendingPool.json)
-- [frontend/src/abis/MockUSDC.json](/D:/rwa-lending-dapp/frontend/src/abis/MockUSDC.json)
-- [frontend/src/abis/RWAToken.json](/D:/rwa-lending-dapp/frontend/src/abis/RWAToken.json)
+- `frontend/src/abis/LendingPool.json`
+- `frontend/src/abis/MockUSDC.json`
+- `frontend/src/abis/RWAToken.json`
 
 ### 5. Start the frontend
 
