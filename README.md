@@ -1,57 +1,188 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# RWA Lending DApp
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+An Ethereum-based decentralized lending prototype for tokenized real-world assets (RWA).
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+This project demonstrates a simplified on-chain credit market where:
 
-## Project Overview
+- liquidity providers deposit `mUSDC` into a lending pool
+- borrowers lock `RWAT` as collateral
+- borrowers can borrow `mUSDC` against collateral
+- interest accrues over time at a fixed borrow APR
+- lender yield is distributed from borrower interest
+- unhealthy positions can be liquidated when the health factor falls below the threshold
 
-This example project includes:
+## Project Goal
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+The purpose of this project is to explore how blockchain can be used to build a transparent and programmable lending system for tokenized real-world assets.
 
-## Usage
+Compared with traditional lending systems, this DApp uses smart contracts to automate:
 
-### Running Tests
+- liquidity supply
+- collateralized borrowing
+- repayment
+- interest accrual
+- lender yield claiming
+- liquidation logic
 
-To run all the tests in the project, execute the following command:
+## Tech Stack
 
-```shell
+- `Solidity` for smart contracts
+- `Hardhat` for compilation, testing, and deployment
+- `ethers.js` for contract interaction
+- `React + Vite` for the frontend
+- `MetaMask` for wallet connection
+
+## Smart Contracts
+
+The main contracts are located in [contracts](/D:/rwa-lending-dapp/contracts):
+
+- [MockUSDC.sol](/D:/rwa-lending-dapp/contracts/MockUSDC.sol)
+  Test stablecoin used as the lending and borrowing asset
+
+- [RWAToken.sol](/D:/rwa-lending-dapp/contracts/RWAToken.sol)
+  Tokenized real-world asset used as collateral
+
+- [LendingPool.sol](/D:/rwa-lending-dapp/contracts/LendingPool.sol)
+  Core lending logic including deposit, borrow, repay, claim yield, price setting, and liquidation
+
+## Core Features
+
+- Fixed borrow APR: `12%`
+- Supply APR derived from pool utilization
+- Loan-to-value limit: `50%`
+- Liquidation threshold: `75%`
+- Liquidation bonus: `5%`
+- Claimable lender yield distribution
+- Health factor monitoring
+
+## Project Structure
+
+```text
+rwa-lending-dapp/
+├── contracts/        Solidity smart contracts
+├── scripts/          Deployment scripts
+├── test/             Hardhat test files
+├── frontend/         React frontend application
+├── hardhat.config.ts Hardhat configuration
+└── README.md
+```
+
+## How to Run Locally
+
+### 1. Install dependencies
+
+In the project root:
+
+```bash
+npm install
+```
+
+In the frontend folder:
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+### 2. Start a local Hardhat node
+
+```bash
+npx hardhat node
+```
+
+### 3. Deploy the contracts
+
+In a new terminal:
+
+```bash
+npx hardhat run scripts/deploy.ts --network localhost
+```
+
+This deployment script:
+
+- deploys `MockUSDC`
+- deploys `RWAToken`
+- deploys `LendingPool`
+- sets the initial RWAT price
+- mints RWAT to the deployer account
+
+### 4. Update frontend contract addresses
+
+After deployment, copy the deployed addresses into:
+
+- [frontend/src/config.ts](/D:/rwa-lending-dapp/frontend/src/config.ts)
+
+Make sure the frontend ABI files match the latest compiled contracts:
+
+- [frontend/src/abis/LendingPool.json](/D:/rwa-lending-dapp/frontend/src/abis/LendingPool.json)
+- [frontend/src/abis/MockUSDC.json](/D:/rwa-lending-dapp/frontend/src/abis/MockUSDC.json)
+- [frontend/src/abis/RWAToken.json](/D:/rwa-lending-dapp/frontend/src/abis/RWAToken.json)
+
+### 5. Start the frontend
+
+```bash
+cd frontend
+npm run dev
+```
+
+Then connect MetaMask to the local Hardhat network and interact with the app.
+
+## Demo Flow
+
+A simple demo flow for this project is:
+
+1. Connect MetaMask
+2. Claim test `mUSDC` using the faucet
+3. Deposit `mUSDC` into the pool
+4. Borrow `mUSDC` using `RWAT` as collateral
+5. Observe debt, APR, and health factor
+6. Repay the loan
+7. Claim lender yield
+
+## Testing
+
+Run the test suite with:
+
+```bash
 npx hardhat test
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
+The tests cover:
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
-```
+- liquidity deposit
+- borrowing under LTV rules
+- interest accrual
+- lender yield claiming
+- liquidation after price drop
 
-### Make a deployment to Sepolia
+## Current Limitations
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+This is still a prototype and has several limitations:
 
-To run the deployment to a local chain:
+- price is manually set by the contract owner
+- interest model is simplified
+- no decentralized oracle integration yet
+- no multi-asset lending support
+- not production-audited
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
-```
+## Future Improvements
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+- integrate a decentralized oracle such as Chainlink
+- implement a dynamic utilization-based interest model
+- improve lender share accounting
+- support multiple collateral assets
+- enhance frontend analytics and risk dashboards
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+## Academic Context
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
+This project was developed as part of a blockchain development assignment focused on:
 
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-```
+- blockchain fundamentals
+- Ethereum smart contracts
+- Web3 frontend interaction
+- decentralized application architecture
 
-After setting the variable, you can run the deployment with the Sepolia network:
+## License
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+This repository is for educational use.
